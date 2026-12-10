@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Kalkulator</title>
+</head>
+<body>
+
+    <header>
+        <h1>KALKULATOR</h1>
+    </header>
+
+    <div id="kalkulator">
+        <input type="text" id="ekran" readonly>
+
+        <div id="przyciski">
+            <button class="operator" onclick="wyczysc()">C</button>
+            <button class="operator" onclick="dodaj('/')">÷</button>
+            <button class="operator" onclick="dodaj('*')">×</button>
+            <button class="operator" onclick="usun()"><</button>
+
+            <button onclick="dodaj('7')">7</button>
+            <button onclick="dodaj('8')">8</button>
+            <button onclick="dodaj('9')">9</button>
+            <button class="operator" onclick="dodaj('-')">−</button>
+
+            <button onclick="dodaj('4')">4</button>
+            <button onclick="dodaj('5')">5</button>
+            <button onclick="dodaj('6')">6</button>
+            <button class="operator" onclick="dodaj('+')">+</button>
+
+            <button onclick="dodaj('1')">1</button>
+            <button onclick="dodaj('2')">2</button>
+            <button onclick="dodaj('3')">3</button>
+            <button class="wynik" onclick="oblicz()">=</button>
+
+            <button class="zero" onclick="dodaj('0')">0</button>
+            <button onclick="dodaj('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const ekran = document.getElementById("ekran");
+
+        function dodaj(wartosc) {
+            ekran.value += wartosc;
+        }
+
+        function wyczysc() {
+            ekran.value = "";
+        }
+
+        function usun() {
+            ekran.value = ekran.value.slice(0, -1);
+        }
+
+        function oblicz() {
+            try {
+                if (!/^[0-9+\-*/.() ]+$/.test(ekran.value)) {
+                    throw new Error("Błędne działanie");
+                }
+
+                ekran.value = Function('"use strict"; return (' + ekran.value + ')')();
+
+                if (!Number.isFinite(Number(ekran.value))) {
+                    ekran.value = "Błąd";
+                }
+            } catch {
+                ekran.value = "Błąd";
+            }
+        }
+    </script>
+</body>
+</html>
